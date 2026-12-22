@@ -1,8 +1,14 @@
 {
   "name": "ketoan-giai-doan-1",
+  "main": "worker/index.js",
   "compatibility_date": "2025-01-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "BACKEND_ORIGIN": "https://DAN-DIA-CHI-TRYCLOUDFLARE-VAO-DAY.trycloudflare.com"
   }
 }
