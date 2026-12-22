@@ -9,6 +9,6 @@
     "run_worker_first": ["/api/*"]
   },
   "vars": {
-    "BACKEND_ORIGIN": "https://DAN-DIA-CHI-TRYCLOUDFLARE-VAO-DAY.trycloudflare.com"
+    "BACKEND_ORIGIN": "https://evaluated-fill-civilian-itself.trycloudflare.com"
   }
 }
