@@ -1,0 +1,158 @@
+:root {
+  --bg: #f4f6f9;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #1f4e79;
+  --primary-hover: #173b5c;
+  --primary-soft: #ddebf7;
+  --danger: #b42318;
+  --success: #067647;
+  --radius: 8px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 22px; margin: 0; }
+h2 { font-size: 17px; margin: 0 0 12px; }
+a { color: var(--primary); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.nowrap { white-space: nowrap; }
+.loading { padding: 40px; text-align: center; color: var(--muted); }
+
+/* Bố cục */
+.app { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 240px; flex-shrink: 0; background: #102a43; color: #d9e2ec;
+  display: flex; flex-direction: column; padding: 16px 12px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; color: #fff; margin-bottom: 16px; }
+.logo {
+  width: 34px; height: 34px; border-radius: 8px; background: var(--primary); color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+.company-switch {
+  text-align: left; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+  color: inherit; border-radius: var(--radius); padding: 10px; cursor: pointer; margin-bottom: 14px;
+}
+.company-switch:hover { background: rgba(255, 255, 255, 0.12); }
+.company-switch-code { font-size: 11px; letter-spacing: 0.5px; color: #9fb3c8; }
+.company-switch-name { font-weight: 600; color: #fff; }
+.company-switch-role { font-size: 12px; color: #9fb3c8; }
+.sidebar nav { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.sidebar nav a { color: #d9e2ec; text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+.sidebar nav a:hover { background: rgba(255, 255, 255, 0.08); }
+.sidebar nav a.active { background: var(--primary); color: #fff; }
+.nav-group { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: #829ab1; margin: 14px 10px 4px; }
+.sidebar-foot { border-top: 1px solid rgba(255, 255, 255, 0.12); padding-top: 10px; }
+.user-link { display: block; text-decoration: none; color: #fff; padding: 6px 10px; border-radius: 6px; margin-bottom: 6px; }
+.user-link .muted { color: #9fb3c8; }
+.user-link:hover { background: rgba(255, 255, 255, 0.08); }
+.content { flex: 1; padding: 24px 28px; min-width: 0; }
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 12px; }
+
+/* Thẻ */
+.card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.company-card {
+  text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; cursor: pointer; font: inherit; color: inherit;
+}
+.company-card:hover, .company-card.active { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+.company-code { font-size: 12px; color: var(--muted); }
+.company-name { font-weight: 600; font-size: 15px; margin: 4px 0; }
+.quick-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Nút */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: #fff;
+  color: var(--text); font: inherit; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: #f3f4f6; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-hover); }
+.btn-danger { color: var(--danger); border-color: #f3c3be; }
+.btn-ghost { background: transparent; border-color: rgba(255, 255, 255, 0.2); color: #d9e2ec; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.btn-link { background: none; border: none; color: var(--primary); }
+.btn-small { padding: 4px 10px; font-size: 13px; }
+.btn-block { width: 100%; margin-top: 8px; }
+.btn-icon { background: none; border: none; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); }
+
+/* Biểu mẫu */
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.field-label { font-weight: 500; }
+.field-hint { font-size: 12px; color: var(--muted); }
+input, select {
+  font: inherit; padding: 8px 10px; border: 1px solid #cbd2d9; border-radius: 6px; background: #fff; color: inherit;
+}
+input:focus, select:focus { outline: 2px solid var(--primary-soft); border-color: var(--primary); }
+input:disabled { background: #f3f4f6; }
+.check { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-narrow { max-width: 380px; }
+.otp-input { font-size: 22px; letter-spacing: 8px; text-align: center; }
+
+/* Thông báo */
+.alert { padding: 10px 12px; border-radius: 6px; margin-bottom: 12px; border: 1px solid; }
+.alert-error { background: #fef3f2; border-color: #fecdca; color: var(--danger); }
+.alert-success { background: #ecfdf3; border-color: #abefc6; color: var(--success); }
+.alert-info { background: #eff8ff; border-color: #b2ddff; color: #175cd3; }
+
+/* Bảng */
+.table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); }
+.table th {
+  text-align: left; background: var(--primary); color: #fff; font-weight: 600; padding: 9px 10px; font-size: 13px;
+}
+.table td { padding: 9px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+.table tbody tr:hover { background: #f9fafb; }
+.table-compact td { padding: 6px 10px; font-size: 13px; }
+.table .empty { text-align: center; color: var(--muted); padding: 24px; }
+.table .detail { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #475467; max-width: 420px; word-break: break-all; }
+.row-actions { white-space: nowrap; text-align: right; }
+.row-actions .btn { margin-left: 4px; }
+.badges .badge { margin: 0 4px 4px 0; }
+.pager { display: flex; align-items: center; gap: 12px; justify-content: flex-end; margin-top: 12px; }
+
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+.badge-green { background: #dcfae6; color: #067647; }
+.badge-gray { background: #f2f4f7; color: #475467; }
+.badge-red { background: #fee4e2; color: #b42318; }
+.badge-blue { background: #d1e9ff; color: #175cd3; }
+.badge-amber { background: #fef0c7; color: #93370d; }
+
+/* Hộp thoại */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(16, 24, 40, 0.45); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal { background: #fff; border-radius: 10px; width: 100%; max-width: 520px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.modal-head h2 { margin: 0; }
+.modal-body { padding: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.temp-password {
+  font-family: ui-monospace, Consolas, monospace; font-size: 20px; letter-spacing: 1px; text-align: center;
+  padding: 14px; background: #f9fafb; border: 1px dashed #98a2b3; border-radius: 8px; margin-bottom: 12px; user-select: all;
+}
+
+/* Đăng nhập */
+.login-wrap { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #102a43, #1f4e79); padding: 16px; }
+.login-card { background: #fff; border-radius: 12px; padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); }
+.login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.login-title { font-size: 18px; font-weight: 600; }
+
+.qr { width: 200px; height: 200px; border: 1px solid var(--border); border-radius: 8px; }
+.secret { word-break: break-all; background: #f2f4f7; padding: 2px 6px; border-radius: 4px; }
+
+@media (max-width: 800px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; }
+  .content { padding: 16px; }
+}

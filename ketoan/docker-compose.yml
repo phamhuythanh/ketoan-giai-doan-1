@@ -1,0 +1,63 @@
+# Chạy toàn bộ hệ thống trên máy chủ riêng: docker compose up -d --build
+# Mọi mật khẩu / khóa lấy từ file .env (KHÔNG đưa file .env lên git hoặc gửi qua chat/email).
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_SUPERUSER_PASSWORD:?Thiếu DB_SUPERUSER_PASSWORD trong .env}
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?Thiếu DB_OWNER_PASSWORD}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?Thiếu DB_APP_PASSWORD}
+      TZ: Asia/Ho_Chi_Minh
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./deploy/db-init:/docker-entrypoint-initdb.d:ro
+    # Không mở cổng CSDL ra ngoài. Cần kết nối từ chính máy chủ thì bỏ dấu # dòng dưới (chỉ nghe 127.0.0.1).
+    # ports: ["127.0.0.1:5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d ketoan"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [noibo]
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/ketoan
+      DB_OWNER_USER: ketoan_owner
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD}
+      DB_APP_USER: ketoan_app
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD}
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?Thiếu APP_ENCRYPTION_KEY}
+      APP_ADMIN_USERNAME: ${APP_ADMIN_USERNAME:-admin}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-}
+      APP_COOKIE_SECURE: "true"
+      TZ: Asia/Ho_Chi_Minh
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    networks: [noibo]
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [backend]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    security_opt: ["no-new-privileges:true"]
+    networks: [noibo]
+
+volumes:
+  db-data:
+
+networks:
+  noibo:

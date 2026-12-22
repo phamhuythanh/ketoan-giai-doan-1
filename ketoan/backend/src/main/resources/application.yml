@@ -1,0 +1,61 @@
+# Mọi giá trị nhạy cảm (mật khẩu, khóa) lấy từ biến môi trường, KHÔNG ghi thẳng vào file.
+server:
+  port: 8080
+  # Chạy sau nginx: lấy IP thật của người dùng từ X-Forwarded-For (chỉ tin proxy nội bộ)
+  forward-headers-strategy: native
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: KETOAN_SESSION
+        http-only: true
+        secure: ${APP_COOKIE_SECURE:true}
+        same-site: strict
+
+spring:
+  application:
+    name: ketoan
+  datasource:
+    # User ứng dụng: KHÔNG phải chủ bảng, KHÔNG phải superuser -> RLS luôn áp dụng
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ketoan}
+    username: ${DB_APP_USER:ketoan_app}
+    password: ${DB_APP_PASSWORD}
+  flyway:
+    # Flyway tạo / nâng cấp bảng bằng user chủ sở hữu
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ketoan}
+    user: ${DB_OWNER_USER:ketoan_owner}
+    password: ${DB_OWNER_PASSWORD}
+    placeholders:
+      app_user: ${DB_APP_USER:ketoan_app}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    time-zone: Asia/Ho_Chi_Minh
+    default-property-inclusion: non_null
+
+app:
+  security:
+    # Khóa mã hóa AES-256 cho bí mật OTP (base64 của 32 byte). Tạo bằng: openssl rand -base64 32
+    encryption-key: ${APP_ENCRYPTION_KEY}
+    max-failed-logins: 5
+    lock-minutes: 15
+    # Giới hạn số lần thử đăng nhập trên mỗi IP trong 1 phút
+    login-rate-per-minute: 10
+  bootstrap:
+    # Tài khoản quản trị hệ thống đầu tiên, chỉ dùng khi CSDL chưa có người dùng nào.
+    # Bắt buộc đổi mật khẩu ở lần đăng nhập đầu.
+    admin-username: ${APP_ADMIN_USERNAME:admin}
+    admin-password: ${APP_ADMIN_PASSWORD:}
+
+logging:
+  level:
+    root: INFO
